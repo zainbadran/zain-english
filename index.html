@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>زين — تعلم الإنجليزية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#1d2a4d;background:#d8f3dc;min-height:100vh}
+body.bg-sky{background:#4b4675}body.bg-candy{background:#fde2e4}body.bg-ocean{background:#90e0ef}
+.app{max-width:430px;margin:auto;padding:12px}
+.box{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button,select,input{font:inherit;border-radius:14px;border:2px solid #1d2a4d;background:#fff;color:#1d2a4d;padding:10px 14px}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.5}
+.on,.main{background:#1d2a4d;color:#fff}
+.hero{display:flex;gap:12px;align-items:center}
+#mascot{width:120px;height:170px;object-fit:contain;cursor:pointer}
+.jump{animation:j .6s}.shake{animation:s .4s}
+@keyframes j{40%{transform:translateY(-20px)}}@keyframes s{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#say{font-size:1.2rem;font-weight:800}
+.en{direction:ltr;unicode-bidi:isolate}
+.big{font-size:2rem;font-weight:800;text-align:center;min-height:1.6em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{background:#f2f5fb;border-radius:16px;padding:12px;text-align:center}
+dialog{border:0;border-radius:20px;width:min(360px,92vw)}dialog *{width:100%;margin-top:8px}
+
+body,body.bg-sky,body.bg-candy,body.bg-ocean{background:linear-gradient(160deg,#1b1650,#4a2a8a)}
+body.bg-sky{background:linear-gradient(160deg,#050a24,#1d3b73)}body.bg-candy{background:linear-gradient(160deg,#7a1f5c,#d6608f)}body.bg-ocean{background:linear-gradient(160deg,#04364a,#178a9c)}
+.box{border:3px solid #f2c14e}
+.hero{position:sticky;top:8px;z-index:5}#mascot{transition:transform .5s;height:140px}
+button{border:0;background:linear-gradient(#ffe9a3,#f2b52e);box-shadow:0 5px 0 #a96f0b;color:#2b1a5c;margin-bottom:5px;min-height:48px}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #a96f0b}
+.on,.main{background:linear-gradient(#8b6cf0,#4b2bb0);box-shadow:0 5px 0 #27136b;color:#fff}
+.fx{position:fixed;pointer-events:none;z-index:20;font-size:1.8rem}
+.fly{animation:fly 11s ease-in-out infinite alternate}.fly span{display:block;animation:flap .4s ease-in-out infinite alternate}
+@keyframes fly{33%{transform:translate(30vw,-18vh)}66%{transform:translate(-12vw,14vh)}100%{transform:translate(22vw,20vh)}}
+@keyframes flap{to{transform:scaleX(.45)}}
+.kid{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}.wave{animation:flow 2s ease-in-out infinite alternate}@keyframes flow{to{transform:translateX(14px)}}
+.cloud{animation:drift 14s linear infinite alternate}@keyframes drift{to{transform:translateX(220px)}}.bird{animation:cross 8s linear infinite}@keyframes cross{from{transform:translateX(-40px)}50%{transform:translate(200px,-30px)}to{transform:translateX(430px)}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="box row">
+  <button id="hero"></button><span id="score"></span>
+  <select id="level" aria-label="المستوى"></select>
+  <select id="bg" aria-label="الخلفية"><option value="">المروج</option><option value="bg-sky">النجوم</option><option value="bg-candy">الألوان</option><option value="bg-ocean">البحر</option></select>
+ </header>
+ <section class="box hero">
+  <img id="mascot" src="./assets/zain-front.png" alt="زين">
+  <div><div id="say">أهلاً!</div><div id="stickers"></div></div>
+ </section>
+ <svg id="scene" viewBox="0 0 400 260" role="img" aria-label="حديقة وحضانة ونهر وأطفال بيتعلموا" style="width:100%;border-radius:20px;border:3px solid #f2c14e;margin-bottom:12px;display:none"><rect id="sky" width="400" height="260" fill="#aee2ff"/><circle cx="45" cy="38" r="22" fill="#ffd23f"/><rect y="90" width="400" height="170" fill="#7ccf6b"/><path d="M145 65L215 20l70 45z" fill="#e2574c"/><rect x="155" y="65" width="120" height="65" fill="#ffe9a3"/><rect x="200" y="92" width="28" height="38" fill="#8b6cf0"/><path d="M165 78h24v22h-24zM240 78h24v22h-24z" fill="#4cc9f0"/><text x="215" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">حضانة زين</text><path d="M50 130v-35M350 135v-40" stroke="#8a5a2b" stroke-width="10"/><circle cx="50" cy="85" r="30" fill="#2f9e58"/><circle cx="350" cy="84" r="32" fill="#2f9e58"/><path d="M0 225q100-25 200 0t200 0v35H0z" fill="#38a9e0"/><path class="wave" d="M20 240q15-8 30 0t30 0M180 245q15-8 30 0t30 0M300 238q15-8 30 0t30 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="166" y="138" width="68" height="34" rx="4" fill="#1f6f50" stroke="#8a5a2b" stroke-width="4"/><text x="200" y="162" text-anchor="middle" id="board" font-size="20" fill="#fff" direction="ltr">A B C</text><g transform="translate(65,170)"><rect x="-20" y="18" width="40" height="7" rx="3" fill="#8a5a2b"/><path d="M-15 25v12M15 25v12" stroke="#8a5a2b" stroke-width="4"/><g class="kid" style="animation-delay:0s"><rect x="-9" y="0" width="18" height="20" rx="7" fill="#ff5d8f"/><circle cy="-8" r="10" fill="#f2c29b"/><path d="M-10-10q10-16 20 0q-10-6-20 0" fill="#3b2314"/><circle cx="-3" cy="-7" r="1.3"/><circle cx="3" cy="-7" r="1.3"/><path d="M-3-3q3 3 6 0" fill="none" stroke="#222"/><rect x="-7" y="9" width="14" height="9" fill="#fff" stroke="#f2b52e"/></g></g><g transform="translate(125,185)"><rect x="-20" y="18" width="40" height="7" rx="3" fill="#8a5a2b"/><path d="M-15 25v12M15 25v12" stroke="#8a5a2b" stroke-width="4"/><g class="kid" style="animation-delay:-0.4s"><rect x="-9" y="0" width="18" height="20" rx="7" fill="#4b2bb0"/><circle cy="-8" r="10" fill="#c98c62"/><path d="M-10-10q10-16 20 0q-10-6-20 0" fill="#3b2314"/><circle cx="-3" cy="-7" r="1.3"/><circle cx="3" cy="-7" r="1.3"/><path d="M-3-3q3 3 6 0" fill="none" stroke="#222"/><rect x="-7" y="9" width="14" height="9" fill="#fff" stroke="#f2b52e"/></g></g><g transform="translate(275,185)"><rect x="-20" y="18" width="40" height="7" rx="3" fill="#8a5a2b"/><path d="M-15 25v12M15 25v12" stroke="#8a5a2b" stroke-width="4"/><g class="kid" style="animation-delay:-0.8s"><rect x="-9" y="0" width="18" height="20" rx="7" fill="#f2792e"/><circle cy="-8" r="10" fill="#e8b08a"/><path d="M-10-10q10-16 20 0q-10-6-20 0" fill="#3b2314"/><circle cx="-3" cy="-7" r="1.3"/><circle cx="3" cy="-7" r="1.3"/><path d="M-3-3q3 3 6 0" fill="none" stroke="#222"/><rect x="-7" y="9" width="14" height="9" fill="#fff" stroke="#f2b52e"/></g></g><g transform="translate(335,170)"><rect x="-20" y="18" width="40" height="7" rx="3" fill="#8a5a2b"/><path d="M-15 25v12M15 25v12" stroke="#8a5a2b" stroke-width="4"/><g class="kid" style="animation-delay:-1.2s"><rect x="-9" y="0" width="18" height="20" rx="7" fill="#1d8fb0"/><circle cy="-8" r="10" fill="#f2c29b"/><path d="M-10-10q10-16 20 0q-10-6-20 0" fill="#3b2314"/><circle cx="-3" cy="-7" r="1.3"/><circle cx="3" cy="-7" r="1.3"/><path d="M-3-3q3 3 6 0" fill="none" stroke="#222"/><rect x="-7" y="9" width="14" height="9" fill="#fff" stroke="#f2b52e"/></g></g><g class="cloud"><path d="M70 50q5-20 25-10q20-10 25 10z" fill="#fff"/></g><g class="bird"><text id="mover" y="75" font-size="26">🐦</text></g><text x="100" y="125">🌷</text><text x="295" y="128">🌼</text></svg>
+ <nav class="box row" id="tabs"></nav>
+ <main class="box" id="panel"></main>
+ <p style="text-align:center"><a href="./admin.html" style="color:#fff">⚙️ لوحة الإدارة</a></p>
+</div>
+<dialog id="dlg">
+ <h3>اسم البطل</h3><input id="name" placeholder="مثال: كيان"><button id="start" class="main">ابدأ المغامرة</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls,click)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;if(click)e.onclick=click;return e};
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const KEY='zain_state_v1';
+let S={heroName:'',level:'KG1',stars:0,streak:0,weak:[],bg:''};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let C,tab='phonics',round=0;
+const TABS={phonics:'الصوتيات',grammar:'القواعد',games:'الألعاب',weak:'المراجعة'};
+const TAGS={'prekg:listen':'الاستماع للكلمات','cvc:cat':'تكوين الكلمات','grammar:a_an':'استخدام a و an','grammar:questions':'تكوين السؤال','reading:comprehension':'فهم القراءة','grammar:connectors':'ربط الجمل','listen:words':'سماع الكلمات'};
+const EXTRA={
+ PreKG:[{type:'listen_pick',promptEn:'sun',options:['sun','cat','ball'],answer:'sun',tag:'prekg:listen'}],
+ KG1:[{type:'word_builder',target:'sun',tag:'cvc:cat'},{type:'word_builder',target:'bag',tag:'cvc:cat'}],
+ KG2:[{type:'article_sorter',noun:'book',options:['a','an'],answer:'a',tag:'grammar:a_an'},{type:'article_sorter',noun:'egg',options:['a','an'],answer:'an',tag:'grammar:a_an'}],
+ Level1:[{type:'fill_blank',sentence:'They ___ happy.',options:['is','are','am'],answer:'are',tag:'grammar:questions'}],
+ Level2:[{type:'reading_quiz',passage:'Sara has a cat. The cat is under the chair.',question:'Where is the cat?',options:['Under the chair','On the bed'],answer:'Under the chair',tag:'reading:comprehension'}],
+ Level3:[{type:'sentence_builder',words:['She','sang','and','danced.'],tag:'grammar:connectors'}]
+};
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fx(text,x,y){const e=el('div',text,'fx');e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);return e}
+if(!calm)[[8,30],[75,45],[20,70],[65,82]].forEach(([x,y],i)=>{const b=fx('',innerWidth*x/100,innerHeight*y/100);b.classList.add('fly');b.style.animationDelay=-i*3+'s';b.append(el('span','🦋'))});
+function pose(name){$('mascot').src=`./assets/zain-${name}.png`}
+let busy;
+function grab(from,text){
+ const m=$('mascot'),a=from.getBoundingClientRect();m.style.transform='';const z=m.getBoundingClientRect();
+ const dx=Math.max(-60,Math.min(60,a.left+a.width/2-(z.left+z.width/2)));
+ m.style.transform=`translateX(${dx}px) rotate(${dx<0?-8:8}deg)`;pose(dx<0?'left':'right');
+ const l=fx(text,a.left,a.top);l.classList.add('en');l.style.cssText+=';font-weight:900;font-size:2.4rem;color:#4b2bb0;background:#ffe9a3;border-radius:12px;padding:0 10px';
+ const hand=fx('👆',a.left+a.width/2,a.bottom-12);
+ const tx=z.left+z.width/2+dx-a.left-20,ty=z.top+z.height*.55-a.top;
+ l.animate([{transform:'none'},{transform:'scale(1.4)',offset:.3},{transform:`translate(${tx}px,${ty}px)`,offset:.65},{transform:`translate(${tx}px,${ty}px)`}],{duration:calm?1:1500,fill:'forwards'});
+ setTimeout(()=>{l.remove();hand.remove()},1600);
+ clearTimeout(busy);busy=setTimeout(()=>{m.style.transform='';pose('front')},1700)}
+function fireworks(){
+ if(calm)return;const colors=['#ffd23f','#ff5d8f','#4cc9f0','#80ed99','#fff'];
+ const burst=()=>{const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.1+Math.random()*.5),c=colors[Math.random()*colors.length|0];
+  for(let i=0;i<24;i++){const d=fx('',x,y),r=60+Math.random()*60,g=i/24*6.283;d.style.cssText+=`;width:8px;height:8px;border-radius:50%;background:${c}`;
+   d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(g)*r}px,${Math.sin(g)*r+30}px)`,opacity:0}],{duration:800,easing:'ease-out',fill:'forwards'});setTimeout(()=>d.remove(),800)}};
+ burst();const t=setInterval(burst,300);setTimeout(()=>clearInterval(t),2200)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ $('hero').textContent='البطل: '+(S.heroName||'؟');$('score').textContent=`⭐ ${S.stars}  🔥 ${S.streak}`;
+ $('stickers').textContent='ملصقاتك: '+(['🚀','🦁','🌈','⚽','🏆','👑'].slice(0,Math.floor(S.stars/5)).join(' ')||'أول ملصق عند 5 نجوم')}
+function speak(t,lang='en-US',rate=.9){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=rate;speechSynthesis.speak(u)}
+function cheer(type,quiet){const m=C.motivationByLevel[S.level];let p=m[type];if(Array.isArray(p))p=shuffle(p)[0];p=p.replaceAll('{name}',S.heroName||'بطلنا');$('say').textContent=p;if(!quiet)speak(p,m.language==='ar'?'ar-EG':'en-US')}
+function move(c){const m=$('mascot');m.classList.remove('jump','shake');void m.offsetWidth;m.classList.add(c)}
+function spin(){['right','back','left','front'].forEach((v,i)=>setTimeout(()=>$('mascot').src=`./assets/zain-${v}.png`,i*220))}
+$('mascot').onerror=function(){if(!this.src.includes('zain-right'))this.src='./assets/zain-right.png'};
+$('mascot').onclick=()=>{spin();cheer('greeting')};
+function wrong(tag){S.streak=0;if(!S.weak.includes(tag))S.weak.push(tag);save();move('shake');cheer('retry')}
+function win(tag,missed){S.stars++;S.streak++;if(!missed)S.weak=S.weak.filter(w=>w!==tag);save();move('jump');
+ const three=S.streak%3===0;if(three)spin();cheer(three?'streak':'cheer');
+ $('panel').querySelectorAll('button').forEach(b=>b.disabled=true);
+ const all=[...C.levels.find(l=>l.id===S.level).games,...(EXTRA[S.level]||[])];
+ if((round+1)%all.length===0){fireworks();$('say').textContent='🏆 خلصت المستوى يا '+(S.heroName||'بطلنا')+'!'}
+ $('panel').append(el('button','التالي','main',()=>{round++;render()}))}
+function game(g){
+ const p=$('panel'),row=el('div','','row en');let missed=false;
+ const miss=()=>{missed=true;wrong(g.tag)};
+ const choices=()=>shuffle(g.options).forEach(o=>row.append(el('button',o,'',()=>o===g.answer?win(g.tag,missed):miss())));
+ const title=t=>p.append(el('h3',t));
+ if(g.type==='listen_pick'){title('استمع ثم اختر');p.append(el('button','🔊 اسمع الكلمة','main',()=>speak(g.promptEn)));choices()}
+ else if(g.type==='article_sorter'){title('اختر الأداة الصحيحة');p.append(el('div','___ '+g.noun,'big en'));choices()}
+ else if(g.type==='fill_blank'){title('أكمل الجملة');p.append(el('div',g.sentence,'big en'));choices()}
+ else if(g.type==='reading_quiz'){title('اقرأ ثم أجب');p.append(el('p',g.passage,'big en'),el('p',g.question,'en'));choices()}
+ else{
+  const word=g.type==='word_builder',parts=word?[...g.target]:g.words,out=el('div','','big en');let n=0;
+  title(word?'اسمع وكوّن الكلمة':'رتّب الجملة');
+  if(word)p.append(el('button','🔊 اسمع','main',()=>speak(g.target)));
+  p.append(out);
+  let mix=shuffle(parts);if(mix.join()===parts.join())mix.reverse();
+  mix.forEach(x=>{const b=el('button',x,'',()=>{if(x!==parts[n])return miss();grab(b,x);b.disabled=true;n++;out.textContent=parts.slice(0,n).join(word?'':' ');
+   if(n===parts.length){speak(out.textContent);setTimeout(()=>win(g.tag,missed),900)}});row.append(b)});
+ }
+ p.append(row)}
+function render(){
+ const L=C.levels.find(l=>l.id===S.level),p=$('panel');p.replaceChildren();
+ const [sky,board,mover]={PreKG:['#aee2ff','A B C','🐦'],KG1:['#ffd9a8','S C','🎈'],KG2:['#c9f2e3','sh','⛵'],Level1:['#d9ccff','I like','🪁'],Level2:['#ffc9d9','Read','✈️'],Level3:['#8fa8e8','Story','🚀']}[S.level];
+ $('scene').style.display='block';$('sky').setAttribute('fill',sky);$('board').textContent=board;$('mover').textContent=mover;
+ [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ if(tab==='phonics'||tab==='grammar'){
+  const grid=el('div','','cards');
+  L[tab].forEach(x=>{const d=el('div','','card');
+   if(tab==='phonics')d.append(el('div',x.letter+'  '+x.sound,'big en'),el('div',x.exampleWord+' — '+x.exampleAr),el('p',x.letterSecretAr),
+    el('button','نطق','main',e=>{grab(e.target,x.letter);speak(x.exampleWord)}),el('button','بطيء','',()=>speak(x.exampleWord,'en-US',.6)));
+   else{const s=x.blocks.map(b=>b.text).join(' ');d.append(el('strong',x.ruleAr),el('div',s,'big en'),el('p',x.translationAr),el('button','🔊 اسمع','main',()=>speak(s)));
+    (x.compareCards||[]).forEach(k=>d.append(el('p',k.label+' : '+k.noteAr)))}
+   grid.append(d)});p.append(grid)}
+ else if(tab==='games'){const all=[...L.games,...(EXTRA[S.level]||[])];game(all[round%all.length])}
+ else{p.append(el('h3',S.weak.length?'اضغط للتدريب':'ممتاز! مفيش نقاط تعثر دلوقتي.'));
+  S.weak.forEach(w=>p.append(el('button',TAGS[w]||w,'',()=>{
+   for(const l of C.levels){const all=[...l.games,...(EXTRA[l.id]||[])],i=all.findIndex(g=>g.tag===w);
+    if(i>=0){S.level=$('level').value=l.id;tab='games';round=i;save();render();return}}})))}
+}
+Object.entries(TABS).forEach(([k,v])=>{const b=el('button',v,'',()=>{tab=k;render()});b.dataset.t=k;$('tabs').append(b)});
+$('hero').onclick=()=>{$('name').value=S.heroName;$('dlg').showModal()};
+$('start').onclick=()=>{S.heroName=$('name').value.trim()||'بطلنا';save();$('dlg').close();cheer('greeting')};
+$('level').onchange=e=>{S.level=e.target.value;round=0;save();cheer('greeting');render()};
+$('bg').onchange=e=>{S.bg=document.body.className=e.target.value;save()};
+fetch('./curriculum.json').then(r=>r.json()).then(d=>{C=d;
+ C.levels.forEach(l=>$('level').add(new Option(l.titleEn+' — '+l.titleAr,l.id)));
+ $('level').value=S.level;$('bg').value=document.body.className=S.bg;
+ save();render();if(S.heroName)cheer('greeting',true);else $('dlg').showModal();
+}).catch(()=>{$('panel').textContent='تعذر تحميل curriculum.json. تأكد إنه جنب index.html وافتح الصفحة من رابط GitHub Pages.'});
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')</script>
+</body>
+</html>

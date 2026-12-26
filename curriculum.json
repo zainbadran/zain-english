@@ -1,0 +1,160 @@
+{
+  "appName": "زين",
+  "version": "1.1.0",
+  "explanationStyle": {
+    "maxRuleLines": 1,
+    "hideExtraDetailsBehindPlus": true,
+    "showAcademicTermsOnlyInParentHub": true
+  },
+  "motivationByLevel": {
+    "PreKG": {
+      "language": "ar",
+      "greeting": "أهلاً يا {name}! نسمع أصوات حلوة سوا؟",
+      "cheer": ["شاطر يا {name}!", "يا سلام يا {name}!", "برافو يا {name}!"],
+      "streak": "ممتاز يا {name}! لفة كاملة لزين!",
+      "retry": ["نسمعها تاني بهدوء يا {name}!", "قريب جداً يا {name}!"]
+    },
+    "KG1": {
+      "language": "ar",
+      "greeting": "أهلاً يا {name}! مستعد نبدأ رحلة الحروف؟",
+      "cheer": ["بطل يا {name}!", "ممتاز يا {name}، كمل!", "أحسنت جداً يا {name}!"],
+      "streak": "سلسلة رائعة يا {name}! لفة كاملة لزين!",
+      "retry": ["نجرب مرة كمان بهدوء يا {name}!", "قريب جداً يا {name}، اسمع الصوت تاني."]
+    },
+    "KG2": {
+      "language": "en",
+      "translationToggle": true,
+      "greeting": "Welcome, {name}! Ready to blend?",
+      "cheer": ["Great job, {name}!", "You did it, {name}!", "Awesome, {name}!"],
+      "streak": "On fire, {name}! 3 in a row!",
+      "retry": ["Nice try, {name}!", "Let's try again, {name}!"]
+    },
+    "Level1": {
+      "language": "en",
+      "translationToggle": true,
+      "greeting": "Let's shine, {name}!",
+      "cheer": ["Super star, {name}! Keep going!", "Smart thinking, {name}!"],
+      "streak": "Unstoppable, {name}! Streak bonus!",
+      "retry": ["Almost there, {name}! Try again!", "Check the rule, {name}!"]
+    },
+    "Level2": {
+      "language": "en",
+      "translationToggle": true,
+      "greeting": "Ready for the challenge, {name}?",
+      "cheer": ["Fantastic work, {name}! You nailed it!", "Level up, {name}!"],
+      "streak": "Champion streak, {name}!",
+      "retry": ["Practice makes progress, {name}!", "Read one more time, {name}!"]
+    },
+    "Level3": {
+      "language": "en",
+      "translationToggle": true,
+      "greeting": "Story hero time, {name}!",
+      "cheer": ["Amazing reader, {name}!", "You crushed it, {name}!"],
+      "streak": "Legend streak, {name}!",
+      "retry": ["Look for the clue, {name}!", "One more careful try, {name}!"]
+    }
+  },
+  "levels": [
+    {
+      "id": "PreKG",
+      "titleAr": "أذن زين",
+      "titleEn": "Pre-KG",
+      "dailyMinutes": "5-8",
+      "phonics": [
+        { "id": "pre-1", "group": "Listen", "letter": "♪", "sound": "clap / tap", "nameSpoken": "ball", "exampleWord": "ball", "exampleAr": "كرة", "letterSecretAr": "ابدأ بالسماع قبل الحفظ." }
+      ],
+      "grammar": [
+        { "id": "g-pre-1", "ruleAr": "لون + شيء", "ruleEn": "Color + Thing", "blocks": [{ "role": "Adj", "text": "red" }, { "role": "Noun", "text": "ball" }], "translationAr": "كرة حمراء." }
+      ],
+      "games": [
+        { "type": "listen_pick", "promptEn": "ball", "options": ["ball", "sun"], "answer": "ball", "tag": "prekg:listen" }
+      ]
+    },
+    {
+      "id": "KG1",
+      "titleAr": "صوت الحرف",
+      "titleEn": "KG1",
+      "dailyMinutes": "10-12",
+      "phonics": [
+        { "id": "p-s", "group": "Group 1", "letter": "S", "sound": "/s/", "nameSpoken": "sun", "exampleWord": "sun", "exampleAr": "شمس", "highlightIndex": 0, "letterSecretAr": "صوته يشبه صفير الهواء الخفيف." },
+        { "id": "p-c", "group": "Group 2", "letter": "C", "sound": "/k/", "nameSpoken": "cat", "exampleWord": "cat", "exampleAr": "قطة", "highlightIndex": 0, "letterSecretAr": "أحياناً ينطق كـ (كـ) مثل cat." }
+      ],
+      "grammar": [
+        { "id": "g-kg1-1", "ruleAr": "قريب ← This is a", "ruleEn": "This is a...", "blocks": [{ "role": "Demo", "text": "This" }, { "role": "Verb", "text": "is" }, { "role": "Article", "text": "a" }, { "role": "Noun", "text": "cat." }], "translationAr": "هذه قطة." }
+      ],
+      "games": [
+        { "type": "word_builder", "target": "cat", "letters": ["t", "c", "a"], "tag": "cvc:cat" }
+      ]
+    },
+    {
+      "id": "KG2",
+      "titleAr": "دمج وجمع",
+      "titleEn": "KG2",
+      "dailyMinutes": "15",
+      "phonics": [
+        { "id": "p-sh", "group": "Digraph", "letter": "sh", "sound": "/ʃ/", "nameSpoken": "ship", "exampleWord": "ship", "exampleAr": "سفينة", "highlightIndex": 0, "letterSecretAr": "حرفان معاً يصنعان صوتاً واحداً جديداً." }
+      ],
+      "grammar": [
+        {
+          "id": "g-kg2-1",
+          "ruleAr": "أدوات النكرة (a / an)",
+          "ruleEn": "a vs. an",
+          "compareCards": [
+            { "label": "a book", "noteAr": "قبل صوت ساكن" },
+            { "label": "an apple", "noteAr": "قبل صوت متحرك" }
+          ],
+          "blocks": [{ "role": "Article", "text": "an" }, { "role": "Noun", "text": "apple" }],
+          "translationAr": "تفاحة."
+        }
+      ],
+      "games": [
+        { "type": "article_sorter", "noun": "apple", "options": ["a", "an"], "answer": "an", "tag": "grammar:a_an" }
+      ]
+    },
+    {
+      "id": "Level1",
+      "titleAr": "جملة كاملة",
+      "titleEn": "Level 1",
+      "dailyMinutes": "15",
+      "phonics": [
+        { "id": "p-ee", "group": "Vowel Team", "letter": "ee", "sound": "/iː/", "nameSpoken": "tree", "exampleWord": "tree", "exampleAr": "شجرة", "highlightIndex": 1, "letterSecretAr": "حرفا e يمدان الصوت طويلاً." }
+      ],
+      "grammar": [
+        { "id": "g-l1-1", "ruleAr": "النفي البسيط (don't)", "ruleEn": "don't + verb", "blocks": [{ "role": "Subject", "text": "I" }, { "role": "Aux", "text": "don't" }, { "role": "Verb", "text": "like" }, { "role": "Object", "text": "milk." }], "translationAr": "أنا لا أحب الحليب." }
+      ],
+      "games": [
+        { "type": "fill_blank", "sentence": "___ this a book?", "options": ["Is", "Are", "Am"], "answer": "Is", "tag": "grammar:questions" }
+      ]
+    },
+    {
+      "id": "Level2",
+      "titleAr": "قراءة قصيرة",
+      "titleEn": "Level 2",
+      "dailyMinutes": "15-20",
+      "phonics": [
+        { "id": "p-ing", "group": "Suffix", "letter": "-ing", "sound": "/ɪŋ/", "nameSpoken": "playing", "exampleWord": "playing", "exampleAr": "يلعب", "highlightIndex": 4, "letterSecretAr": "تدل على فعل يحدث الآن." }
+      ],
+      "grammar": [
+        { "id": "g-l2-1", "ruleAr": "مكان الشيء", "ruleEn": "Prepositions", "blocks": [{ "role": "Subject", "text": "The cat" }, { "role": "Verb", "text": "is" }, { "role": "Prep", "text": "under" }, { "role": "Noun", "text": "the table." }], "translationAr": "القطة تحت الطاولة." }
+      ],
+      "games": [
+        { "type": "reading_quiz", "passage": "Zain has a red bag. It is on the desk.", "question": "Where is the bag?", "options": ["On the desk", "Under the bed"], "answer": "On the desk", "tag": "reading:comprehension" }
+      ]
+    },
+    {
+      "id": "Level3",
+      "titleAr": "بطل القصة",
+      "titleEn": "Level 3",
+      "dailyMinutes": "15-20",
+      "phonics": [
+        { "id": "p-ed", "group": "Suffix", "letter": "-ed", "sound": "/d/ /t/ /ɪd/", "nameSpoken": "played", "exampleWord": "played", "exampleAr": "لعب", "highlightIndex": 4, "letterSecretAr": "تساعدنا نحكي عن شيء انتهى بالأمس." }
+      ],
+      "grammar": [
+        { "id": "g-l3-1", "ruleAr": "ربط جملتين بـ and", "ruleEn": "Join with and", "blocks": [{ "role": "Clause", "text": "I ran" }, { "role": "Link", "text": "and" }, { "role": "Clause", "text": "I smiled." }], "translationAr": "ركضت وابتسمت." }
+      ],
+      "games": [
+        { "type": "sentence_builder", "words": ["I", "ran", "and", "smiled."], "tag": "grammar:connectors" }
+      ]
+    }
+  ]
+}

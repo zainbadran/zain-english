@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة زين</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,Tahoma;max-width:430px;margin:auto;padding:12px;background:#1b1650}
+section{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px}input,select,button{font:inherit;width:100%;padding:11px;margin:4px 0;border-radius:12px;border:1px solid #999}
+button{background:#f2b52e;border:0;font-weight:700}.w{display:flex;gap:6px}.w span{flex:1;align-self:center}.w button{width:auto}</style></head><body>
+<section><h2>لوحة الإدارة</h2><select id="level"></select></section>
+<section><h3>إضافة أو تعديل كلمة</h3>
+<input id="letter" placeholder="الحرف (مثال B)" dir="ltr"><input id="sound" placeholder="الصوت (مثال /b/)" dir="ltr"><input id="exampleWord" placeholder="الكلمة (مثال bag)" dir="ltr"><input id="exampleAr" placeholder="المعنى بالعربي"><input id="letterSecretAr" placeholder="معلومة قصيرة (اختياري)">
+<button id="add">حفظ الكلمة</button><div id="list"></div></section>
+<section><h3>رسائل المستوى</h3><input id="greeting" placeholder="رسالة الترحيب"><input id="dailyMinutes" placeholder="الدقائق اليومية"></section>
+<section><button id="down">تنزيل curriculum.json للنشر</button><p>ارفع الملف على GitHub مكان القديم واعمل Commit عشان التعديل يظهر للكل.</p><a href="./index.html">رجوع للتطبيق</a></section>
+<script>
+const $=id=>document.getElementById(id),F=['letter','sound','exampleWord','exampleAr','letterSecretAr'];
+let C,editing=-1,dirty=false;
+const L=()=>C.levels.find(l=>l.id===$('level').value);
+const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+function clear(){editing=-1;F.forEach(f=>$(f).value='')}
+function show(){$('greeting').value=C.motivationByLevel[L().id].greeting;$('dailyMinutes').value=L().dailyMinutes;
+ $('list').replaceChildren(...L().phonics.map((p,i)=>{const d=document.createElement('div'),s=document.createElement('span');d.className='w';s.textContent=`${p.letter} : ${p.exampleWord} (${p.exampleAr})`;
+  d.append(s,btn('تعديل',()=>{editing=i;F.forEach(f=>$(f).value=p[f]||'')}),btn('حذف',()=>{if(d.dataset.sure){L().phonics.splice(i,1);dirty=true;clear();show()}else{d.dataset.sure=1;d.lastChild.textContent='تأكيد؟'}}));return d}))}
+$('add').onclick=()=>{const v=Object.fromEntries(F.map(f=>[f,$(f).value.trim()]));if(!v.letter||!v.exampleWord)return $('exampleWord').placeholder='اكتب الحرف والكلمة';
+ const a=L().phonics;if(editing<0)a.push({id:'p'+Date.now(),...v});else Object.assign(a[editing],v);dirty=true;clear();show()};
+$('greeting').oninput=e=>{C.motivationByLevel[L().id].greeting=e.target.value;dirty=true};
+$('dailyMinutes').oninput=e=>{L().dailyMinutes=e.target.value;dirty=true};
+$('level').onchange=()=>{clear();show()};
+$('down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:'application/json'}));a.download='curriculum.json';a.click();dirty=false};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+fetch('./curriculum.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{C=d;C.levels.forEach(l=>$('level').add(new Option(l.titleAr,l.id)));show()}).catch(()=>$('list').textContent='افتح الصفحة من رابط الموقع وتأكد إن curriculum.json موجود.');
+</script></body></html>
